@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craft fair booth fee calculator: how many items must you sell?</title><meta name="description" content="Type the booth fee, your travel and your prices. See how many items you must sell to cover a craft fair. Free, no sign-up.">
+<style>
+:root{--n:#3a2430;--g:#8a3b4a;--c:#fff4e3;--l:#d9cbc6}*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,sans-serif;color:var(--n);background:#fff}main{max-width:720px;margin:auto;padding:32px 20px}h1{font:700 2rem/1.15 Georgia,serif;margin:0 0 8px}h2{font-size:1.1rem;margin:26px 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}label{display:block;font-weight:600}input{font:inherit;color:inherit;width:100%;padding:8px;border:1px solid var(--l);background:var(--c);border-radius:4px}
+.out{border-top:2px solid var(--g);margin-top:24px;padding-top:12px}.out p{display:flex;justify-content:space-between;gap:16px;margin:6px 0}.out b:last-child{font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}aside{margin-top:36px;padding:18px;background:#f6ebe9}aside a{color:var(--n);font-weight:700}small{color:#6b525c}
+</style></head><body><main>
+<h1>Is this craft fair worth the booth fee?</h1><p>Type your numbers and see how many items you must sell. Free, no sign-up. Nothing you type leaves your browser. Use any currency.</p>
+<h2>The fair</h2><div class="g"><label>Booth fee<input id="fee" inputmode="decimal" placeholder="0.00"></label><label>Travel, parking and other costs<input id="oth" inputmode="decimal" placeholder="0.00"></label><label>Hours, with travel and setup<input id="hrs" inputmode="decimal" placeholder="0"></label><label>Pay you want per hour<input id="pay" inputmode="decimal" placeholder="0.00"></label></div>
+<h2>Your average item</h2><div class="g"><label>Price<input id="pr" inputmode="decimal" placeholder="0.00"></label><label>Cost to make<input id="co" inputmode="decimal" placeholder="0.00"></label><label>Card fee, percent<input id="cf" inputmode="decimal" placeholder="0"></label></div>
+<div class="out" aria-live="polite"><p><span>You keep, per item</span><b id="k"></b></p><p><span>Items to sell to cover the costs</span><b id="a"></b></p><p><span>Items to sell to earn your pay as well</span><b id="b"></b></p><p id="m"></p></div>
+<small>This counts the card fee on every sale. It is a planning tool, not financial advice.</small>
+<aside><b>After the fair, find out if it paid.</b><br>The Craft Fair Workbook puts your fairs in order of profit per hour and suggests how many of each product to bring next time. One payment of NT$390. <a href="https://doodlelantern.myshopify.com/products/craft-fair-workbook-excel-google-sheets">See the workbook</a></aside>
+</main><script>
+const $=i=>document.getElementById(i),n=i=>{const v=$(i).value.replace(/[,\s]/g,'');return v===''?0:/^\d*\.?\d+$|^\d+\.$/.test(v)?+v:NaN},up=x=>Math.ceil(+x.toFixed(6));
+function calc(){const [f,o,h,p,r,c,q]=['fee','oth','hrs','pay','pr','co','cf'].map(n),k=r-c-r*q/100,bad=isNaN(f+o+h+p+k),ok=!bad&&r>0&&k>0;$('k').textContent=!bad&&r>0?k.toFixed(2):'';$('a').textContent=ok?up((f+o)/k):'';$('b').textContent=ok?up((f+o+h*p)/k):'';$('m').textContent=bad?'One field is not a number. Use a format like 12.50.':r>0&&k<=0?'You lose money on each item. Raise the price or lower the cost.':r>0?'':'Type your item price to see the result.'}
+document.addEventListener('input',calc);calc()
+</script></body></html>
